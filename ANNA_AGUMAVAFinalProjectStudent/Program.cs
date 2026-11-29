@@ -2,9 +2,14 @@
 using ANNA_AGUMAVA_MARIAM_TURMANIDZE_FinalProjectStudent.Menus;
 using ANNA_AGUMAVA_MARIAM_TURMANIDZE_FinalProjectStudent.Models;
 using ANNA_AGUMAVA_MARIAM_TURMANIDZE_FinalProjectStudent.Session;
+using ANNA_AGUMAVAFinalProjectStudent.Helpers;
 using ANNA_AGUMAVAFinalProjectStudent.Services.AuthServices;
 using ANNA_AGUMAVAFinalProjectStudent.Services.Service;
 
+
+TeacherService teacherService = await TeacherService.CreateAsync();
+TeacherManagement teacherManagement = new TeacherManagement(teacherService);
+var teacherActions = new TeacherActions(teacherManagement);
 
 /// <summary>
 /// Creates the student service and loads its data asynchronously.
@@ -29,7 +34,10 @@ var actions = new StudentActions(studentManagement);
 /// <summary>
 /// Creates the menu used for logging in or registering.
 /// </summary>
-var authMenu = new AuthMenu(auth, session, service.GetStudents());
+var authMenu = new AuthMenu(auth, session, service.GetStudents(), teacherService.GetTeachers());
+
+
+var teacherMenu = new TeacherMenu(session, actions);
 /// <summary>
 /// Creates the menu available to students.
 /// </summary>
@@ -41,7 +49,7 @@ var guestMenu = new GuestMenu(session, actions);
 /// <summary>
 /// Creates the menu available to administrators and teachers.
 /// </summary>
-var adminMenu = new AdminMenu(session, actions);
+var adminMenu = new AdminMenu(session, actions, teacherActions);
 
 /// <summary>
 /// Displays an asynchronous loading animation in the console.
@@ -88,7 +96,11 @@ while (!exited)
     {
         exited = await guestMenu.RunAsync();
     }
-    else if (role == Roles.Admin || role == Roles.Teacher)
+    else if (role == Roles.Teacher)
+    {
+        exited = await teacherMenu.RunAsync();
+    }
+    else if (role == Roles.Admin)
     {
         exited = await adminMenu.RunAsync();
     }

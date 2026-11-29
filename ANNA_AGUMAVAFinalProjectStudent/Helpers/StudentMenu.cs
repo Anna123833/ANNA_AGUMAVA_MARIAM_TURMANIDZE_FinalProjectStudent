@@ -1,5 +1,6 @@
-﻿using ANNA_AGUMAVA_MARIAM_TURMANIDZE_FinalProjectStudent.Helpers;
-using ANNA_AGUMAVA_MARIAM_TURMANIDZE_FinalProjectStudent.Session;
+﻿using ANNA_AGUMAVA_MARIAM_TURMANIDZE_FinalProjectStudent.Session;
+using ANNA_AGUMAVAFinalProjectStudent.Helpers;
+using ANNA_AGUMAVA_MARIAM_TURMANIDZE_FinalProjectStudent.Helpers;
 
 namespace ANNA_AGUMAVA_MARIAM_TURMANIDZE_FinalProjectStudent.Menus;
 /// <summary>
@@ -34,8 +35,10 @@ internal class StudentMenu
     /// </returns>
     public Task<bool> RunAsync()
     {
+   
         while (true)
         {
+            Console.Clear();
             Console.WriteLine();
             Console.WriteLine("---TSU Student management---");
             Console.WriteLine("1. See all students");
@@ -49,7 +52,7 @@ internal class StudentMenu
             Console.WriteLine();
             Console.Write("Select: ");
             string choice = Console.ReadLine() ?? "";
-
+            ConsoleHelper.ClearScreen();
             switch (choice)
             {
                 case "1": actions.ShowAll(); break;
@@ -59,12 +62,14 @@ internal class StudentMenu
                 case "5":
                     session.LogOut();
                     Console.WriteLine("Logged out successfully!");
+                    ConsoleHelper.Pause();
                     return Task.FromResult(false);
                 case "6":
                     Console.WriteLine("Thanks for using our website!");
                     return Task.FromResult(true);
                 default:
                     Console.WriteLine("Invalid choice.");
+                    ConsoleHelper.Pause();
                     break;
             }
         }

@@ -62,6 +62,17 @@ internal class AuthService
                 return true;
         }
     }
+    private static bool IsAllowedToRegisterT(Roles role, string userName, int teacherId, List<Teacher> teachers)
+    {
+        switch (role)
+        {
+            case Roles.Teacher:
+                return teachers.Any(s => s != null && s?.Id == teacherId && userName == s?.TeacherName);
+
+            default:
+                return true;
+        }
+    }
 
     private readonly string filePath;
     /// <summary>
@@ -158,11 +169,13 @@ internal class AuthService
     /// <param name="phoneNumber">The new user's phone number.</param>
     /// <param name="studentId">The ID of the student associated with the user.</param>
     /// <param name="students">The list of students.</param>
+    /// <param name="teacherId">The ID of the teacher associated with the user.</param>
+    /// <param name="teachers">The list of teachers.</param>
     /// <returns>
     /// <see langword="true"/> if registration succeeds; otherwise,
     /// <see langword="false"/>.
     /// </returns>
-    public async Task<bool> RegisterAsync(string userName, string password, string email, Roles roles, string phoneNumber, int studentId, List<Student> students)
+    public async Task<bool> RegisterAsync(string userName, string password, string email, Roles roles, string phoneNumber, int studentId, List<Student> students, int teacherId, List<Teacher> teachers)
     {
         Password = password;
         Users? ExistingUser = users.FirstOrDefault(u => u.Email == email);
@@ -173,6 +186,10 @@ internal class AuthService
         if (!IsAllowedToRegister(roles, userName, studentId, students))
         {
             throw new ArgumentException($"Cannot register user with role {roles} and username {userName} because the student ID {studentId} does not match any existing student.");
+        }
+        if (!IsAllowedToRegisterT(roles, userName, teacherId, teachers))
+        {
+            throw new ArgumentException($"Cannot register user with role {roles} and username {userName} because the teacher ID {teacherId} does not match any existing teacher.");
         }
         Users newUser = new Users(userName, email, phoneNumber, roles, GetHashPasswords(password));
         if (roles == Roles.Student)

@@ -1,5 +1,6 @@
 ﻿using System.Globalization;
 using ANNA_AGUMAVA_MARIAM_TURMANIDZE_FinalProjectStudent.Models;
+using ANNA_AGUMAVAFinalProjectStudent.Models;
 
 namespace ANNA_AGUMAVA_MARIAM_TURMANIDZE_FinalProjectStudent.Helpers;
 
@@ -82,6 +83,11 @@ internal static class ConsoleHelper
         }
         return date;
     }
+    public static void ClearScreen()
+    {
+        Console.Clear();
+        Console.Write("\u001b[3J");
+    }
 
     /// <summary>
     /// Prompts the user to press Enter and waits for input.
@@ -90,6 +96,7 @@ internal static class ConsoleHelper
     {
         Console.WriteLine("Press Enter To Continue");
         Console.ReadLine();
+        ClearScreen();
     }
     /// <summary>
     /// Prints the specified student's information to the console.
@@ -120,4 +127,29 @@ internal static class ConsoleHelper
         }
     }
 
+    /// <summary>
+    /// Prints the specified teachers's information to the console.
+    /// </summary>
+    /// <param name="teacher"></param>
+    public static void PrintTeacher(Teacher? teacher)
+    {
+        if (teacher == null)
+        {
+            Console.WriteLine("Student not found.");
+            return;
+        }
+        try
+        {
+            Console.WriteLine($"Name: {teacher.TeacherName}");
+            Console.WriteLine($"Id: {teacher.Id}");
+            Console.WriteLine($"Groups: {string.Join(",", teacher.Groups)}");
+            Console.WriteLine($"Birth Date: {teacher.BirthDate}");
+            Console.WriteLine($"Id: {teacher.Age}");
+            Console.WriteLine();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+    }
 }

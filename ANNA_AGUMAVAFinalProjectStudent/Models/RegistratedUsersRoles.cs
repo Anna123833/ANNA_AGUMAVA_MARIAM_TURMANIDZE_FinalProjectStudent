@@ -91,6 +91,10 @@ internal class RegistratedUsersRoles
             {
                 throw new ArgumentException("Invalid phone number! Enter again!");
             }
+            if (value.Length != 12)
+            {
+                throw new ArgumentException("Phone number must be 12 characters long! Enter again!");
+            }
             phoneNumber = value;
         }
     }

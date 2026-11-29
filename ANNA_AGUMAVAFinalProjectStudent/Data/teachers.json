@@ -1,0 +1,106 @@
+[
+  {
+    "TeacherName": "Gujejiani Qeti",
+    "Id": 1,
+    "Groups": [
+      {
+        "Course": "ICTLiteracy",
+        "RollNumber": "R1_1"
+      },
+      {
+        "Course": "FunctionalProgramming",
+        "RollNumber": "R15_1"
+      }
+    ],
+    "BirthDate": "1997-10-09",
+    "Age": 29
+  },
+  {
+    "TeacherName": "Beridze Nino",
+    "Id": 2,
+    "Groups": [
+      {
+        "Course": "BasicsOfProgramming",
+        "RollNumber": "R2_1"
+      },
+      {
+        "Course": "BasicsOfProgramming",
+        "RollNumber": "R2_2"
+      }
+    ],
+    "BirthDate": "1985-03-14",
+    "Age": 41
+  },
+  {
+    "TeacherName": "Kapanadze Davit",
+    "Id": 3,
+    "Groups": [
+      {
+        "Course": "DataStructures",
+        "RollNumber": "R5_1"
+      }
+    ],
+    "BirthDate": "1990-07-22",
+    "Age": 36
+  },
+  {
+    "TeacherName": "Maisuradze Tamar",
+    "Id": 4,
+    "Groups": [
+      {
+        "Course": "ModelingAndSimulation",
+        "RollNumber": "R9_1"
+      }
+    ],
+    "BirthDate": "1988-11-05",
+    "Age": 38
+  },
+  {
+    "TeacherName": "Chikovani Levan",
+    "Id": 5,
+    "Groups": [
+      {
+        "Course": "Algorithms",
+        "RollNumber": "R10_1"
+      }
+    ],
+    "BirthDate": "1982-01-30",
+    "Age": 44
+  },
+  {
+    "TeacherName": "Lomidze Mariam",
+    "Id": 6,
+    "Groups": [
+      {
+        "Course": "OperationsResearch",
+        "RollNumber": "R16_1"
+      }
+    ],
+    "BirthDate": "1993-09-18",
+    "Age": 33
+  },
+  {
+    "TeacherName": "Gelashvili Giorgi",
+    "Id": 7,
+    "Groups": [
+      {
+        "Course": "ComputerLawAndEthics",
+        "RollNumber": "R19_1"
+      }
+    ],
+    "BirthDate": "1979-12-03",
+    "Age": 46
+  },
+  {
+    "TeacherName": "Tsereteli Salome",
+    "Id": 8,
+    "Groups": [
+      {
+        "Course": "TeamProjects",
+        "RollNumber": "R20_1"
+      }
+    ],
+    "BirthDate": "1998-07-01",
+    "Age": 28
+  }
+]

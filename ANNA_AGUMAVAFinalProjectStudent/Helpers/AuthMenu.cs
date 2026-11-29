@@ -24,17 +24,24 @@ internal class AuthMenu
     /// The list of students used for validating student registration.  
     /// </summary>
     private readonly List<Student> student;
+
+    /// <summary>
+    /// The list of Teachers used for validating student registration.  
+    /// </summary>
+    private readonly List<Teacher> teacher;
     /// <summary>
     /// Initializes a new instance of the <see cref="AuthMenu"/> class.
     /// </summary>
     /// <param name="auth">The service used for authentication operations.</param>
-    /// <param name="session">The service used to manage user sessions.</param>
+    /// <param name = "session" > The service used to manage user sessions.</param>
     /// <param name="students">The list of students used for validating student registration.</param>
-    public AuthMenu(AuthService auth, SessionService session, List<Student> students)
+    /// <param name = "teachers" > The service used to manage user sessions.</param>
+    public AuthMenu(AuthService auth, SessionService session, List<Student> students, List<Teacher> teachers)
     {
         this.auth = auth;
         this.session = session;
         this.student = students;
+        this.teacher = teachers;
     }
     /// <summary>
     /// Displays the authentication menu and processes the user's selections.
@@ -45,9 +52,10 @@ internal class AuthMenu
     /// </returns>
     public async Task<bool> RunAsync()
     {
+        Console.Clear();
         while (true)
         {
-            Console.WriteLine();
+            Console.WriteLine("------TSU Student Management------");
             Console.WriteLine("1. Register");
             Console.WriteLine("2. Log in");
             Console.WriteLine("3. Delete Account");
@@ -57,29 +65,34 @@ internal class AuthMenu
             Console.WriteLine();
             Console.Write("Select: ");
             string choice = Console.ReadLine() ?? "";
-
+            ConsoleHelper.ClearScreen();
             switch (choice)
             {
                 case "1":
+                    ConsoleHelper.Pause();
                     if (await RegisterAsync())
                     {
                         return false;
                     }
                     break;
                 case "2":
+                    ConsoleHelper.Pause();
                     if (LogIn())
                     {
                         return false;
                     }
                     break;
                 case "3":
+                    ConsoleHelper.Pause();
                     await DeleteAccountAsync();
                     break;
                 case "4":
+                    ConsoleHelper.Pause();
                     Console.WriteLine("Thanks for using our website!");
                     return true;
                 default:
                     Console.WriteLine("Invalid choice.");
+                    ConsoleHelper.Pause();
                     break;
             }
         }
@@ -121,13 +134,13 @@ internal class AuthMenu
         string phoneNumber;
         while (true)
         {
-            Console.Write("Phone Number");
+            Console.Write("Phone Number: +");
             phoneNumber = Console.ReadLine() ?? "";
             if(!string.IsNullOrWhiteSpace(phoneNumber) && phoneNumber.All(char.IsDigit))
             {
                 break;
             }
-            Console.WriteLine("Invalid Phone number. eENter digits only!");
+            Console.WriteLine("Invalid Phone number. Enter digits only!");
         }
 
         Roles role;
@@ -141,6 +154,7 @@ internal class AuthMenu
             Console.WriteLine("Invalid role. Please enter a valid role.");
         }
         int studentId = 0;
+        int teacherId = 0;
         if (role == Roles.Student)
         {
             while (true)
@@ -156,9 +170,24 @@ internal class AuthMenu
                 }
             }
         }
+        if (role == Roles.Teacher)
+        {
+            while (true)
+            {
+                Console.WriteLine("Enter Teacher ID (must be a positive integer): ");
+                if (int.TryParse(Console.ReadLine(), out teacherId) && teacherId > 0)
+                {
+                    break;
+                }
+                else
+                {
+                    Console.WriteLine("Invalid input. Please enter a positive integer for Teacher ID.");
+                }
+            }
+        }
         try
         {
-            if (!await auth.RegisterAsync(username, password, email, role, phoneNumber, studentId, student))
+            if (!await auth.RegisterAsync(username, password, email, role, phoneNumber, studentId, student, teacherId, teacher))
             {
                 Console.WriteLine("User already exists!");
                 return false;

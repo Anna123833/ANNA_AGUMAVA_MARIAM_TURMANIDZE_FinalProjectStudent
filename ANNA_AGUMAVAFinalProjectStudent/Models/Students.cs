@@ -120,6 +120,10 @@ internal abstract class Students
             {
                 throw new ArgumentException("Invalid Birth date");
             }
+            if (value > today.AddYears(-17))
+            {
+                throw new ArgumentException("Student must be at least 17 years old");
+            }
             birthDate = value;
         }
     }

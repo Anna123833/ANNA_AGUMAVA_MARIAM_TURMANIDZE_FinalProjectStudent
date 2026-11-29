@@ -1,5 +1,6 @@
-﻿using ANNA_AGUMAVA_MARIAM_TURMANIDZE_FinalProjectStudent.Helpers;
-using ANNA_AGUMAVA_MARIAM_TURMANIDZE_FinalProjectStudent.Session;
+﻿using ANNA_AGUMAVA_MARIAM_TURMANIDZE_FinalProjectStudent.Session;
+using ANNA_AGUMAVAFinalProjectStudent.Helpers;
+using ANNA_AGUMAVA_MARIAM_TURMANIDZE_FinalProjectStudent.Helpers;
 
 namespace ANNA_AGUMAVA_MARIAM_TURMANIDZE_FinalProjectStudent.Menus;
 /// <summary>
@@ -14,16 +15,19 @@ internal class AdminMenu
     /// <summary>
     /// Provides student-management actions.
     /// </summary>
+
+    private readonly TeacherActions tactions;
     private readonly StudentActions actions;
     /// <summary>
     /// Initializes a new instance of the <see cref="AdminMenu"/> class.
     /// </summary>
     /// <param name="session">The service used to manage the current user session.</param>
     /// <param name="actions">The student-management actions available to the admin.</param>
-    public AdminMenu(SessionService session, StudentActions actions)
+    public AdminMenu(SessionService session, StudentActions actions, TeacherActions tactions)
     {
         this.session = session;
         this.actions = actions;
+        this.tactions = tactions;
     }
     /// <summary>
     /// Displays the admin menu and processes selections until the user logs out or exits.
@@ -36,6 +40,7 @@ internal class AdminMenu
     {
         while (true)
         {
+            Console.Clear();
             Console.WriteLine();
             Console.WriteLine("---Student management TSU---");
             Console.WriteLine("1. Add new student");
@@ -54,14 +59,23 @@ internal class AdminMenu
             Console.WriteLine("14. Delete Student by Id");
             Console.WriteLine("15. Get Students By Course");
             Console.WriteLine("16. Get students by RollNumber");
-            Console.WriteLine("17. Log Out");
-            Console.WriteLine("18. Exit");
+            Console.WriteLine("17. Show all Teachers");
+            Console.WriteLine("18. Search Teachers by name");
+            Console.WriteLine("19. Search Teachers by ID");
+            Console.WriteLine("20. Search Teachers By Roll Number");
+            Console.WriteLine("21. Search Teachers By Birth Date");
+            Console.WriteLine("22. Get Teachers By Increasing Age");
+            Console.WriteLine("23. Get Teachers By Decreasing Age");
+            Console.WriteLine("24. Add Teachers");
+            Console.WriteLine("25. Delete Teachers");
+            Console.WriteLine("26. Log Out");
+            Console.WriteLine("27. Exit");
             Console.WriteLine();
             Console.WriteLine("------------------------");
             Console.WriteLine();
             Console.Write("Select: ");
             string choice = Console.ReadLine() ?? "";
-
+            ConsoleHelper.ClearScreen();
             switch (choice)
             {
                 case "1": await actions.AddStudentAsync(); break;
@@ -80,16 +94,28 @@ internal class AdminMenu
                 case "14": await actions.DeleteStudentAsync(); break;
                 case "15": actions.ShowByCourse(); break;
                 case "16": actions.SearchByRollNumber(); break;
-                case "17":
+                case "17": tactions.ShowAll(); break;
+                case "18": tactions.SearchByName(); break;
+                case "19": tactions.SearchById(); break;
+                case "20": tactions.SearchByRollNumber(); break;
+                case "21": tactions.SearchByBirthDate(); break;
+                case "22": tactions.ShowByIncreasingAge(); break;
+                case "23": tactions.ShowByDecreasingAge(); break;
+                case "24": await tactions.AddTeacherAsync(); break;
+                case "25": await tactions.DeleteTeacherAsync(); break;
+                case "26":
                     session.LogOut();
                     Console.WriteLine("Logged out successfully!");
+                    ConsoleHelper.Pause();
                     return false;
-                case "18":
+                case "27":
                     Console.WriteLine("Thanks for using our website!");
                     return true;
                 default:
                     Console.WriteLine("Invalid choice.");
+                    ConsoleHelper.Pause();
                     break;
+                    
             }
         }
     }

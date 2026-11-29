@@ -1,7 +1,8 @@
-﻿using ANNA_AGUMAVA_MARIAM_TURMANIDZE_FinalProjectStudent.Models;
+﻿using ANNA_AGUMAVA_MARIAM_TURMANIDZE_FinalProjectStudent.Helpers;
+using ANNA_AGUMAVA_MARIAM_TURMANIDZE_FinalProjectStudent.Models;
 using ANNA_AGUMAVAFinalProjectStudent.Services.Service;
 
-namespace ANNA_AGUMAVA_MARIAM_TURMANIDZE_FinalProjectStudent.Helpers;
+namespace ANNA_AGUMAVAFinalProjectStudent.Helpers;
 /// <summary>
 /// Provides console-based actions for managing and displaying students.
 /// </summary>
@@ -173,6 +174,13 @@ internal class StudentActions
         while (true)
         {
             DateOnly birthDate = ConsoleHelper.ReadDate("Birth Date (yyyy-MM-dd): ");
+            DateOnly today = DateOnly.FromDateTime(DateTime.Today);
+            DateOnly latestAllowed = today.AddYears(-17);            
+            if (birthDate > latestAllowed)
+            {
+                Console.WriteLine("Student must be at least 17 years old.");
+                continue;
+            }
             try
             {
                 student.BirthDate = birthDate;
@@ -182,18 +190,20 @@ internal class StudentActions
             {
                 Console.WriteLine(ex.Message);
             }
+
         }
         student.Course = studentManagement.ReadCourse();
         try
         {
             await studentManagement.AddStudentAsync(student);
             Console.WriteLine($"'{student.StudentName}' was added to the List of Students");
-            ConsoleHelper.Pause();
+            
         }
         catch(Exception ex)
         {
             Console.WriteLine(ex.Message);
         }
+        ConsoleHelper.Pause();
     }
     /// <summary>
     /// Prompts for a student ID and updates that student's grade.
