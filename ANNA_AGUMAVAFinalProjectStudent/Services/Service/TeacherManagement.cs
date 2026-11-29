@@ -5,7 +5,14 @@ namespace ANNA_AGUMAVAFinalProjectStudent.Services.Service;
 
 internal class TeacherManagement : ITeacherManagement
 {
+    /// <summary>
+    /// The list of teachers currently loaded in memory.
+    /// </summary>
     private readonly List<Teacher> teachers;
+
+    /// <summary>
+    /// The service used to load and save the teacher data, or <see langword="null"/> if none was provided.
+    /// </summary>
     private readonly TeacherService? service;
     /// <summary>Initializes teacher management using data from a service.</summary>
     /// <param name="service">The service used to load and save teacher data.</param>
@@ -71,17 +78,22 @@ internal class TeacherManagement : ITeacherManagement
         }
     }
 
+
     /// <summary>Returns a read-only view of all teachers.</summary>
     public List<Teacher> GetAllTeachers()
     {
         return teachers;
     }
+
+
     /// <summary>Returns teachers ordered by increasing age.</summary>
     public List<Teacher> GetTeachersByIncreasingAge()
     {
         var sortedTeachersByIncreasingAge = teachers.OrderBy(s => s.Age).ToList();
         return sortedTeachersByIncreasingAge;
     }
+
+
     /// <summary>Returns teachers ordered by decreasing age.</summary>
     public List<Teacher> GetTeachersByDecreasingAge()
     {
@@ -114,13 +126,16 @@ internal class TeacherManagement : ITeacherManagement
     {
         return teachers.Where(t => t.Groups.Any(g => g.RollNumber == rollNumber)).Cast<Teacher?>().ToList();
     }
+
+
     /// <summary>Returns the teacher with the specified ID.</summary>
     public Teacher? GetTeacherById(int id)
     {
         return teachers.FirstOrDefault(t => t.Id == id);
     }
-    /// <summary>Returns all teachers with the specified birth date.</summary>
 
+
+    /// <summary>Returns all teachers with the specified birth date.</summary>
     public List<Teacher?> GetTeachersByBirthDate(DateOnly birthdateDate)
     {
         var result = new List<Teacher?>();
@@ -133,11 +148,15 @@ internal class TeacherManagement : ITeacherManagement
         }
         return result;
     }
+
+
     /// <summary>Returns the teacher who teaches course.</summary>
     public Teacher? GetTeacherByCourse(TeachingCourse course)
     {
         return teachers.FirstOrDefault(t => t.Groups.Any(g => g.Course == course));
     }
+
+
     /// <summary>Deletes a Teacher by ID and saves the data if a service is available.</summary>
     /// <param name="id">The ID of the teacher to delete.</param>
     /// <returns><see langword="true"/> if a teacher was deleted; otherwise, <see langword="false"/>.</returns>
@@ -155,6 +174,13 @@ internal class TeacherManagement : ITeacherManagement
         }
         return true;
     }
+
+
+    /// <summary>
+    /// Displays the list of teaching courses and prompts the user to choose one.
+    /// Repeats the prompt until a valid number is entered.
+    /// </summary>
+    /// <returns>The selected teaching course.</returns>
     public TeachingCourse ReadCourse()
     {
         TeachingCourse[] courses = Enum.GetValues<TeachingCourse>();

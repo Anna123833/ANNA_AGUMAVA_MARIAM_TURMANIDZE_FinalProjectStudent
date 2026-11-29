@@ -13,10 +13,12 @@ internal class AdminMenu
     /// </summary>
     private readonly SessionService session;
     /// <summary>
+    /// Provides teacher-management actions.
+    /// </summary>
+    private readonly TeacherActions tactions;
+    /// <summary>
     /// Provides student-management actions.
     /// </summary>
-
-    private readonly TeacherActions tactions;
     private readonly StudentActions actions;
     /// <summary>
     /// Initializes a new instance of the <see cref="AdminMenu"/> class.

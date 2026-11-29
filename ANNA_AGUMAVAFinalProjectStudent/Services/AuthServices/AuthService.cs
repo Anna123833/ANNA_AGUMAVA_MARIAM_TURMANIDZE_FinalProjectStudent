@@ -12,8 +12,15 @@ namespace ANNA_AGUMAVAFinalProjectStudent.Services.AuthServices;
 /// </summary>
 internal class AuthService
 {
-
+    /// <summary>
+    /// The list of registered users currently loaded in memory.
+    /// </summary>
     private List<Users> users = new List<Users>();
+
+
+    /// <summary>
+    /// The name of the JSON file where the registered users are stored.
+    /// </summary>
     private const string fileName = "users.json";
 
     /// <summary>
@@ -51,6 +58,20 @@ internal class AuthService
             password = value;
         }
     }
+
+
+    /// <summary>
+    /// Checks whether a user is allowed to register with the specified role.
+    /// Student registration is allowed only if a student with the given ID and name already exists.
+    /// All other roles are allowed.
+    /// </summary>
+    /// <param name="role">The role the user wants to register with.</param>
+    /// <param name="userName">The username entered during registration.</param>
+    /// <param name="studentId">The student ID entered during registration.</param>
+    /// <param name="students">The list of existing students used for validation.</param>
+    /// <returns>
+    /// <see langword="true"/> if the user is allowed to register; otherwise, <see langword="false"/>.
+    /// </returns>
     private static bool IsAllowedToRegister(Roles role, string userName, int studentId, List<Student> students)
     {
         switch (role)
@@ -62,6 +83,20 @@ internal class AuthService
                 return true;
         }
     }
+
+
+    /// <summary>
+    /// Checks whether a user is allowed to register with the specified role.
+    /// Teacher registration is allowed only if a teacher with the given ID and name already exists.
+    /// All other roles are allowed.
+    /// </summary>
+    /// <param name="role">The role the user wants to register with.</param>
+    /// <param name="userName">The username entered during registration.</param>
+    /// <param name="teacherId">The teacher ID entered during registration.</param>
+    /// <param name="teachers">The list of existing teachers used for validation.</param>
+    /// <returns>
+    /// <see langword="true"/> if the user is allowed to register; otherwise, <see langword="false"/>.
+    /// </returns>
     private static bool IsAllowedToRegisterT(Roles role, string userName, int teacherId, List<Teacher> teachers)
     {
         switch (role)
@@ -74,7 +109,13 @@ internal class AuthService
         }
     }
 
+
+    /// <summary>
+    /// The path of the JSON file where the data is stored.
+    /// </summary>
     private readonly string filePath;
+
+
     /// <summary>
     /// Finds a user by their unique ID.
     /// </summary>
@@ -96,17 +137,38 @@ internal class AuthService
         Directory.CreateDirectory(folderPath);
         return Path.Combine(folderPath, fileName);
     }
+
+
+    /// <summary>
+    /// The JSON serializer options used for reading and writing the user data.
+    /// Writes indented JSON and stores enum values as text (for example "Admin") instead of numbers.
+    /// </summary>
     private static readonly JsonSerializerOptions jsonSerializerOptions = new JsonSerializerOptions()
     {
         WriteIndented = true,
         Converters = { new JsonStringEnumConverter() }
     };
+
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="AuthService"/> class.
+    /// The constructor is private, so instances are created through the asynchronous factory method.
+    /// </summary>
+    /// <param name="filePath">The path of the JSON file where the users are stored.</param>
+    /// <param name="users">The list of users loaded from the file.</param>
     private AuthService(string filePath, List<Users> users)
     {
         this.filePath = filePath;
         this.users = users;
     }
+
+
+    /// <summary>
+    /// The fixed salt added to passwords before hashing.
+    /// </summary>
     private static readonly byte[] fixedSalt = Encoding.UTF8.GetBytes("MyProject");
+    
+
     /// <summary>
     /// Creates an authentication service and loads saved users asynchronously.
     /// </summary>
@@ -117,6 +179,14 @@ internal class AuthService
         List<Users> users = await LoadingUsersAsync(filePath);
         return new AuthService(filePath, users);
     }
+
+
+    /// <summary>
+    /// Loads the registered users from the JSON file and sets the next user ID.
+    /// If the file does not exist or cannot be read, an empty list is returned.
+    /// </summary>
+    /// <param name="filePath">The path of the JSON file to read.</param>
+    /// <returns>A task containing the list of loaded users.</returns>
     private static async Task<List<Users>> LoadingUsersAsync(string filePath)
     {
         if (!File.Exists(filePath))
@@ -147,17 +217,28 @@ internal class AuthService
             return [];
         }
     }
+
+
+    /// <summary>
+    /// Saves the current list of registered users to the JSON file.
+    /// </summary>
+    /// <returns>A task representing the asynchronous save operation.</returns>
     private async Task SaveUsersAsync()
     {
         string json = JsonSerializer.Serialize(users, jsonSerializerOptions);
         await File.WriteAllTextAsync(filePath, json);
     }
+
+
+    /// <summary>
+    /// Hashes the specified password using the fixed salt.
+    /// </summary>
+    /// <param name="password">The plain-text password to hash.</param>
+    /// <returns>The hashed password as a string.</returns>
     private static string GetHashPasswords(string password)
     {
         return HashPassword(password, fixedSalt);
     }
-
-
 
     /// <summary>
     /// Registers a new user if the email address is not already in use.
@@ -223,6 +304,8 @@ internal class AuthService
         await SaveUsersAsync();
         return true;
     }
+
+
     /// <summary>
     /// Finds a user whose username, password, and email match the supplied credentials.
     /// </summary>
@@ -234,6 +317,8 @@ internal class AuthService
     {
         return users.FirstOrDefault(u => u.UserName == userName && u.PasswordHash == GetHashPasswords(password) && u.Email == email);
     }
+
+
     /// <summary>
     /// Hashes a password using the supplied salt and returns the result as Base64.
     /// </summary>

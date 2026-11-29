@@ -158,10 +158,29 @@ internal abstract class Students
             course = value;
         } 
     }
+
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="Students"/> class with default values.
+    /// Required for JSON deserialization.
+    /// </summary>
     public Students()
     {
 
     }
+
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="Students"/> class with the specified details.
+    /// </summary>
+    /// <param name="studentName">The full name of the student.</param>
+    /// <param name="grade">The student's grade, from 'A' to 'F'.</param>
+    /// <param name="schoolName">The name of the school the student attends.</param>
+    /// <param name="birthDate">The student's date of birth. It must make the student at least 17 years old.</param>
+    /// <param name="course">The course the student is enrolled in.</param>
+    /// <exception cref="ArgumentException">
+    /// Thrown when the birth date is in the future, too old, or makes the student younger than 17.
+    /// </exception>
     public Students(string studentName, char grade, string schoolName, DateOnly birthDate, LearningCourse course)
     {
         this.StudentName = studentName;

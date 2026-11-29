@@ -8,23 +8,53 @@ namespace ANNA_AGUMAVA_MARIAM_TURMANIDZE_FinalProjectStudent.Session;
 /// </summary>
 internal class SessionService
 {
+    /// <summary>
+    /// The full path of the file where the current login session is saved.
+    /// </summary>
     private static readonly string sessionFilePath = GetSessionFilePath();
+
+
+    /// <summary>
+    /// The service used to find and manage student records.
+    /// </summary>
     private readonly StudentManagement studentManagement;
+
+
+    /// <summary>
+    /// The user who is currently logged in, or <see langword="null"/> if nobody is logged in.
+    /// </summary>
     private Users? currentUser = null;
+
+
+    /// <summary>
+    /// The student linked to the logged-in user, or <see langword="null"/> if the user is not a student.
+    /// </summary>
     private Student? currentStudent = null;
+
+
+    /// <summary>
+    /// The service used to register, log in, and delete user accounts.
+    /// </summary>
     private readonly AuthService authService;
+
+
     /// <summary>
     /// Gets the currently logged-in user.
     /// </summary>
     public Users? CurrentUser => currentUser;
+
+
     /// <summary>
     /// Gets the currently logged-in Student.
     /// </summary>
     public Student? CurrentStudent => currentStudent;
+
+
     /// <summary>
     /// Gets the current user's role, if logged in.
     /// </summary>
     public Roles? CurrentRole => currentUser?.UserRoles;
+
 
     /// <summary>
     /// Gets the current Student's ID.
@@ -53,6 +83,8 @@ internal class SessionService
             return false;
         }
     }
+
+
     /// <summary>
     /// Initializes the session service.
     /// </summary>
@@ -62,6 +94,8 @@ internal class SessionService
         this.authService = authService;
         this.studentManagement = studentManagement;
     }
+
+
     /// <summary>
     /// Gets the path to the session file and creates its directory if needed.
     /// </summary>
@@ -72,6 +106,8 @@ internal class SessionService
         Directory.CreateDirectory(folderPath);
         return Path.Combine(folderPath, "session.json");
     }
+
+
     /// <summary>
     /// Restores a session using the user ID stored in the session file.
     /// </summary>
@@ -95,6 +131,8 @@ internal class SessionService
         currentUser = user;
         return true;
     }
+
+
     /// <summary>
     /// Authenticates a user and stores their ID in the session file.
     /// </summary>
@@ -115,6 +153,8 @@ internal class SessionService
         }
         return false;
     }
+
+
     /// <summary>
     /// Logs out the current user and deletes the session file.
     /// </summary>
@@ -131,6 +171,7 @@ internal class SessionService
         }
         return false;
     }
+
 
     /// <summary>
     /// Sets the current user and loads the linked student

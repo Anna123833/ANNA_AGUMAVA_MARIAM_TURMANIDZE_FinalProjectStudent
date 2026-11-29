@@ -7,8 +7,18 @@ namespace ANNA_AGUMAVAFinalProjectStudent.Services.Service;
 /// </summary>
 internal class StudentManagement
 {
+    /// <summary>
+    /// The list of students currently loaded in memory.
+    /// </summary>
     private readonly List<Student> students;
+
+
+    /// <summary>
+    /// The service used to load and save the student data, or <see langword="null"/> if none was provided.
+    /// </summary>
     private readonly StudentService? service;
+
+
     /// <summary>Initializes student management using data from a service.</summary>
     /// <param name="service">The service used to load and save student data.</param>
     public StudentManagement(StudentService service)
@@ -16,12 +26,16 @@ internal class StudentManagement
         this.service = service;
         students = service.GetStudents();
     }
+
+
     /// <summary>Initializes student management with the provided student list.</summary>
     /// <param name="students">The list of students to manage.</param>
     public StudentManagement(List<Student> students)
     {
         this.students = students;
     }
+
+
     /// <summary>
     /// Adds a student, assigns a roll number, and saves the data if a service is available.
     /// </summary>
@@ -39,35 +53,46 @@ internal class StudentManagement
         ;
     }
 
+
     /// <summary>Returns a read-only view of all students.</summary>
     public IReadOnlyList<Student> GetAllStudents()
     {
         return students.AsReadOnly();
     }
+
+
     /// <summary>Returns students ordered by increasing age.</summary>
     public List<Student> GetStudentsByIncreasingAge()
     {
         var sortedstudentsByIncreasingAge = students.OrderBy(s => s.Age).ToList();
         return sortedstudentsByIncreasingAge;
     }
+
+
     /// <summary>Returns students ordered by decreasing age.</summary>
     public List<Student> GetStudentsByDecreasingAge()
     {
         var sortedstudentsByDecreasingAge = students.OrderByDescending(s => s.Age).ToList();
         return sortedstudentsByDecreasingAge;
     }
+
+
     /// <summary>Returns students ordered by decreasing grade.</summary>
     public List<Student> GetStudentsByDecreasingGrade()
     {
         var sortedstudentsByDecreasingGrade = students.OrderBy(s => s.Grade).ToList();
         return sortedstudentsByDecreasingGrade;
     }
+
+
     /// <summary>Returns students ordered by increasing grade.</summary>
     public List<Student> GetStudentsByIncreasingGrade()
     {
         var sortedstudentsByIncreasingGrade = students.OrderByDescending(s => s.Grade).ToList();
         return sortedstudentsByIncreasingGrade;
     }
+
+
     /// <summary>Returns up to 16 students with an A grade and prints their names.</summary>
     public List<string> GetBestStudents()
     {
@@ -79,6 +104,8 @@ internal class StudentManagement
         }
         return beststudents;
     }
+
+
     /// <summary>Updates a student's grade and saves the data if a service is available.</summary>
     /// <param name="id">The student's ID.</param>
     /// <param name="newGrade">The grade to assign.</param>
@@ -97,6 +124,8 @@ internal class StudentManagement
         }
         return true;
     }
+
+
     /// <summary>Returns all students with the specified grade.</summary>
     public List<Student?> GetStudentsByGrade(char grade)
     {
@@ -110,6 +139,8 @@ internal class StudentManagement
         }
         return result;
     }
+
+
     /// <summary>Returns all students with the specified name.</summary>
     public List<Student?> GetStudentsByName(string studentName)
     {
@@ -123,6 +154,8 @@ internal class StudentManagement
         }
         return result;
     }
+
+
     /// <summary>Returns all students from the specified school.</summary>
     public List<Student?> GetStudentsBySchoolName(string schoolName)
     {
@@ -136,6 +169,8 @@ internal class StudentManagement
         }
         return result;
     }
+
+
     /// <summary>
     /// This method prompts the user for input and trims it to try to read the entered RollNumber. If the input is not a valid, it displays an error message and prompts the user again until a valid integer is entered
     /// </summary>
@@ -154,6 +189,8 @@ internal class StudentManagement
         }
         return result;
     }
+
+
     /// <summary>Returns the student with the specified ID.</summary>
     public Student? GetStudentById(int id)
     {
@@ -168,8 +205,9 @@ internal class StudentManagement
         }
         return result;
     }
-    /// <summary>Returns all students with the specified birth date.</summary>
 
+
+    /// <summary>Returns all students with the specified birth date.</summary>
     public List<Student?> GetStudentsByBirthDate(DateOnly birthdateDate)
     {
         var result = new List<Student?>();
@@ -182,6 +220,8 @@ internal class StudentManagement
         }
         return result;
     }
+
+
     /// <summary>Returns the first student enrolled in the specified course.</summary>
     public Student? GetStudentByCourse(LearningCourse course)
     {
@@ -196,6 +236,8 @@ internal class StudentManagement
         }
         return result;
     }
+
+
     /// <summary>Deletes a student by ID and saves the data if a service is available.</summary>
     /// <param name="id">The ID of the student to delete.</param>
     /// <returns><see langword="true"/> if a student was deleted; otherwise, <see langword="false"/>.</returns>
@@ -213,11 +255,15 @@ internal class StudentManagement
         }
         return true;
     }
+
+
     /// <summary>Returns all students enrolled in the specified course.</summary>
     public List<Student> GetStudentsByCourse(LearningCourse course)
     {
         return students.Where(s => s.Course == course).ToList();
     }
+
+
     /// <summary>Displays available courses and prompts the user to select one.</summary>
     /// <returns>The selected course.</returns>
     public LearningCourse ReadCourse()

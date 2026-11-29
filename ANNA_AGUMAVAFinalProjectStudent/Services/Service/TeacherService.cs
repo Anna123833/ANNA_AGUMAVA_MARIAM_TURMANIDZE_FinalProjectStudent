@@ -5,14 +5,34 @@ using System.Text.Json.Serialization;
 
 namespace ANNA_AGUMAVAFinalProjectStudent.Services.Service;
 
+/// <summary>
+/// Loads, stores, and saves the teacher data in a JSON file.
+/// </summary>
 internal class TeacherService : ITeacherService
 {
+
+    /// <summary>
+    /// The list of teachers currently loaded in memory.
+    /// </summary>
     private List<Teacher> teachers = new();
 
+
+    /// <summary>
+    /// The name of the JSON file where the teachers are stored.
+    /// </summary>
     private const string fileName = "teachers.json";
 
+
+    /// <summary>
+    /// The full path of the JSON file where the teachers are stored.
+    /// </summary>
     private readonly string filePath;
 
+
+    /// <summary>
+    /// The JSON serializer options used for reading and writing the teacher data.
+    /// Writes indented JSON, ignores the case of property names, and stores enum values as text.
+    /// </summary>
     private readonly JsonSerializerOptions jsonSerializerOptions = new()
     {
         WriteIndented = true,
@@ -20,12 +40,24 @@ internal class TeacherService : ITeacherService
         Converters = { new JsonStringEnumConverter() }
     };
 
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TeacherService"/> class.
+    /// </summary>
+    /// <param name="filePath">The path of the JSON file where the teachers are stored.</param>
+    /// <param name="teachers">The list of teachers to start with.</param>
     public TeacherService(string filePath, List<Teacher> teachers)
     {
         this.filePath = filePath;
         this.teachers = teachers;
     }
 
+
+    /// <summary>
+    /// Creates a new <see cref="TeacherService"/>, loads the teachers from the JSON file,
+    /// and sets the next teacher ID.
+    /// </summary>
+    /// <returns>A task containing the created and loaded teacher service.</returns>
     public static async Task<TeacherService> CreateAsync()
     {
         string filePath = GetFilePath();
@@ -43,11 +75,22 @@ internal class TeacherService : ITeacherService
         return service;
     }
 
+
+    /// <summary>
+    /// Gets the list of teachers currently loaded in memory.
+    /// </summary>
+    /// <returns>A list of all loaded teachers.</returns>
     public List<Teacher> GetTeachers()
     {
         return teachers;
     }
 
+
+    /// <summary>
+    /// Loads the teachers from the JSON file.
+    /// If the file does not exist, is empty, or cannot be read, an empty list is returned.
+    /// </summary>
+    /// <returns>A task containing the list of loaded teachers.</returns>
     public async Task<List<Teacher>> LoadTeachers()
     {
         try
@@ -82,6 +125,12 @@ internal class TeacherService : ITeacherService
         return new List<Teacher>();
     }
 
+
+    /// <summary>
+    /// Gets the full path of the teachers JSON file, inside the "Data" folder of the project.
+    /// The folder is created if it does not exist.
+    /// </summary>
+    /// <returns>The full path of the JSON file.</returns>
     private static string GetFilePath()
     {
         string folderName = "Data";
@@ -95,6 +144,11 @@ internal class TeacherService : ITeacherService
         return Path.Combine(folderPath, fileName);
     }
 
+
+    /// <summary>
+    /// Saves the current list of teachers to the JSON file.
+    /// </summary>
+    /// <returns>A task representing the asynchronous save operation.</returns>
     public async Task SaveDataAsync()
     {
         string json = JsonSerializer.Serialize(

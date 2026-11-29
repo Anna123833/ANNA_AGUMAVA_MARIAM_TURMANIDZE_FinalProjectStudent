@@ -8,9 +8,29 @@ namespace ANNA_AGUMAVAFinalProjectStudent.Services.Service;
 /// </summary>
 internal class StudentService : IStudentService
 {
+
+    /// <summary>
+    /// The list of students currently loaded in memory.
+    /// </summary>
     private readonly List<Student> students;
+
+
+    /// <summary>
+    /// The name of the JSON file where the students are stored.
+    /// </summary>
     private const string fileName = "students.json";
+
+
+    /// <summary>
+    /// The full path of the JSON file where the students are stored.
+    /// </summary>
     private readonly string filePath;
+
+
+    /// <summary>
+    /// The JSON serializer options used for reading and writing the student data.
+    /// Writes indented JSON so the file is easy to read.
+    /// </summary>
     private JsonSerializerOptions jsonSerializerOptions = new JsonSerializerOptions()
     {
         WriteIndented = true,
@@ -55,6 +75,11 @@ internal class StudentService : IStudentService
     }
 
 
+    /// <summary>
+    /// Loads the students from the JSON file.
+    /// If the file does not exist or cannot be read, an empty list is returned.
+    /// </summary>
+    /// <returns>A task containing the list of loaded students.</returns>
     public async Task<List<Student>> LoadStudents()
     {
         try
@@ -81,6 +106,7 @@ internal class StudentService : IStudentService
         return new List<Student>();
     }
 
+
     /// <summary>
     /// Builds the path to the student data file and creates its directory if needed.
     /// </summary>
@@ -93,6 +119,8 @@ internal class StudentService : IStudentService
         string filePath = Path.Combine(folderPath, fileName);
         return filePath;
     }
+
+
     /// <summary>
     /// Loads students from the JSON file, creating an empty file if one does not exist.
     /// </summary>
@@ -114,6 +142,8 @@ internal class StudentService : IStudentService
         await File.WriteAllTextAsync(filePath, JsonSerializer.Serialize(result, jsonSerializerOptions));
         return result;
     }
+
+
     /// <summary>
     /// Saves the current student list to the JSON file.
     /// </summary>
@@ -122,6 +152,8 @@ internal class StudentService : IStudentService
         string json = JsonSerializer.Serialize(students, jsonSerializerOptions);
         await File.WriteAllTextAsync(filePath, json);
     }
+
+
     /// <summary>
     /// Creates, adds, and saves a student.
     /// </summary>

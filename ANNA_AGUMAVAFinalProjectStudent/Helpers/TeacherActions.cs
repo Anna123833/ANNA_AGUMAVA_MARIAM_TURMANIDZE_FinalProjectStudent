@@ -224,6 +224,10 @@ internal class TeacherActions
         }
         ConsoleHelper.Pause();
     }
+    /// <summary>
+    /// Displays a list of teachers or a message if no matching teacher was found.
+    /// </summary>
+    /// <param name="teachers"></param>
     private static void ShowResultsTeacher(List<Teacher?> teachers)
     {
         if (teachers == null || teachers.Count == 0)

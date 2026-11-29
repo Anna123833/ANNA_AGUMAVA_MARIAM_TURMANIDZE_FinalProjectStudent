@@ -15,37 +15,47 @@ var teacherActions = new TeacherActions(teacherManagement);
 /// Creates the student service and loads its data asynchronously.
 /// </summary>
 StudentService service = await StudentService.CreateAsync();
+
 /// <summary>
 /// Creates the student-management component using the student service.
 /// </summary>
 StudentManagement studentManagement = new StudentManagement(service);
+
 /// <summary>
 /// Creates the authentication service and loads its data asynchronously.
 /// </summary>
 var auth = await AuthService.CreateAsync();
+
 /// <summary>
 /// Creates a session service to track the current user's login and role.
 /// </summary>
 var session = new SessionService(auth, studentManagement);
+
 /// <summary>
 /// Creates the actions that menus can use to perform student-related tasks.
 /// </summary>
 var actions = new StudentActions(studentManagement);
+
 /// <summary>
 /// Creates the menu used for logging in or registering.
 /// </summary>
 var authMenu = new AuthMenu(auth, session, service.GetStudents(), teacherService.GetTeachers());
 
-
+/// <summary>
+/// Creates the menu available to teachers.
+/// </summary>
 var teacherMenu = new TeacherMenu(session, actions);
+
 /// <summary>
 /// Creates the menu available to students.
 /// </summary>
 var studentMenu = new StudentMenu(session, actions);
+
 /// <summary>
 /// Creates the menu available to guests.
 /// </summary>
 var guestMenu = new GuestMenu(session, actions);
+
 /// <summary>
 /// Creates the menu available to administrators and teachers.
 /// </summary>

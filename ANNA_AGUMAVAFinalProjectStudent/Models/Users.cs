@@ -33,7 +33,6 @@ internal class Users : RegistratedUsersRoles
     /// <param name="phoneNumber"></param>
     /// <param name="roles"></param>
     /// <param name="PasswordHash"></param>
-
     public Users(string userName, string email, string phoneNumber, Roles roles, string PasswordHash) : base(userName, email, phoneNumber, roles, PasswordHash)
     {
         this.UserName = userName;

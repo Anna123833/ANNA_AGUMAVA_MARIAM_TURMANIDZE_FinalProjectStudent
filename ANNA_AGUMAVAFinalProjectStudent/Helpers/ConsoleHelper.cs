@@ -83,6 +83,9 @@ internal static class ConsoleHelper
         }
         return date;
     }
+    /// <summary>
+    /// Clears the console screen and its scrollback buffer, so no old output remains when scrolling up.
+    /// </summary>
     public static void ClearScreen()
     {
         Console.Clear();

@@ -18,12 +18,42 @@ internal enum Roles
 /// </summary>
 internal class RegistratedUsersRoles
 {
+    /// <summary>
+    /// The username of the registered user.
+    /// </summary>
     private string userName = string.Empty;
+
+
+    /// <summary>
+    /// The hashed password of the registered user.
+    /// </summary>
     private string passwordHash = string.Empty;
+
+
+    /// <summary>
+    /// The email address of the registered user.
+    /// </summary>
     private string email = string.Empty;
+
+
+    /// <summary>
+    /// The phone number of the registered user.
+    /// </summary>
     public string phoneNumber = string.Empty;
+
+
+    /// <summary>
+    /// The ID of the student linked to this user, or 0 if the user is not a student.
+    /// </summary>
     public int studentId;
+
+
+    /// <summary>
+    /// The role assigned to the user (Guest, Admin, Student, or Teacher).
+    /// </summary>
     private Roles userRoles;
+
+
     /// <summary>
     /// Gets or sets the user's name.
     /// </summary>
@@ -123,6 +153,16 @@ internal class RegistratedUsersRoles
     {
         UserRoles = new Roles();
     }
+
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="RegistratedUsersRoles"/> class.
+    /// </summary>
+    /// <param name="userName">The username of the registered user.</param>
+    /// <param name="email">The email address of the registered user.</param>
+    /// <param name="phoneNumber">The phone number of the registered user.</param>
+    /// <param name="roles">The role assigned to the user (Guest, Admin, Student, or Teacher).</param>
+    /// <param name="passwordHash">The hashed password of the user.</param>
     public RegistratedUsersRoles(string userName, string email, string phoneNumber, Roles roles, string PasswordHash)
     {
         this.UserName = userName;

@@ -4,9 +4,23 @@ namespace ANNA_AGUMAVAFinalProjectStudent.Models;
 
 internal class Teachers
 {
+    /// <summary>
+    /// The full name of the teacher.
+    /// </summary>
     private string teacherName = string.Empty;
+
+
+    /// <summary>
+    /// The unique ID of the teacher.
+    /// </summary>
     private int id;
+
+
+    /// <summary>
+    /// The teacher's date of birth.
+    /// </summary>
     private DateOnly birthDate;
+
 
     /// <summary>Gets or sets the teacher's name.</summary>
     public string TeacherName
@@ -80,10 +94,24 @@ internal class Teachers
     }
 
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="Teachers"/> class with default values.
+    /// Required for JSON deserialization.
+    /// </summary>
     public Teachers()
     {
 
     }
+
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="Teachers"/> class with the specified details.
+    /// </summary>
+    /// <param name="teacherName">The full name of the teacher.</param>
+    /// <param name="birthDate">The teacher's date of birth.</param>
+    /// <exception cref="ArgumentException">
+    /// Thrown when the birth date is not valid.
+    /// </exception>
     public Teachers(string teacherName, DateOnly birthDate)
     {
         this.TeacherName = teacherName;
