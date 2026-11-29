@@ -72,6 +72,10 @@ internal class Teachers
             {
                 throw new ArgumentException("Invalid Birth date");
             }
+            if (value > today.AddYears(-20))
+            {
+                throw new ArgumentException("Student must be at least 20 years old");
+            }
             birthDate = value;
         }
     }

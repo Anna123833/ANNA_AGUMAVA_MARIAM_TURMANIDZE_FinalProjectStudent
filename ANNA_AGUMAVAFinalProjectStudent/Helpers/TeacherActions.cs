@@ -1,4 +1,5 @@
 ﻿using ANNA_AGUMAVA_MARIAM_TURMANIDZE_FinalProjectStudent.Helpers;
+using ANNA_AGUMAVA_MARIAM_TURMANIDZE_FinalProjectStudent.Models;
 using ANNA_AGUMAVAFinalProjectStudent.Models;
 using ANNA_AGUMAVAFinalProjectStudent.Services.Service;
 
@@ -24,7 +25,7 @@ internal class TeacherActions
     public void ShowAll()
     {
         Console.WriteLine("---- See all Teachers ----");
-        
+
         try
         {
             List<Teacher> allTeachers = teacherManagement.GetAllTeachers();
@@ -46,7 +47,7 @@ internal class TeacherActions
                 }
             }
         }
-        catch(Exception ex)
+        catch (Exception ex)
         {
             Console.WriteLine(ex.Message);
         }
@@ -150,6 +151,13 @@ internal class TeacherActions
         while (true)
         {
             DateOnly birthDate = ConsoleHelper.ReadDate("Birth Date (yyyy-MM-dd): ");
+            DateOnly today = DateOnly.FromDateTime(DateTime.Today);
+            DateOnly latestAllowed = today.AddYears(-20);
+            if (birthDate > latestAllowed)
+            {
+                Console.WriteLine("Teacher must be at least 20 years old.");
+                continue;
+            }
             try
             {
                 teacher.BirthDate = birthDate;
